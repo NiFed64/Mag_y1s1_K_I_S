@@ -1,0 +1,105 @@
+<div class="notebook">
+
+<div class="nb-cell markdown" name="md1">
+This notebook uses the student profile
+</div>
+
+<div class="nb-cell program" name="p1">
+% Формализация отношений между животными
+dog(rex).
+dog(rover).
+cat(butzi).
+horse(star).
+color(rex, black).
+color(butzi, brown).
+color(rover, red).
+color(star, white).
+
+% Определение категорий
+pet(X) :- dog(X).
+pet(X) :- cat(X).
+animal(X) :- pet(X).
+animal(X) :- horse(X).
+
+% Отношения владения
+owns(tom, X) :- dog(X), color(X, Color), Color \= black.
+owns(keith, X) :- horse(X).
+owns(keith, X) :- color(X, black).
+
+% Запросы и результаты
+% ?- color(rover, red). 
+% Ответ: yes
+% ?- pet(X).
+% Ответ: X = rex; X = rover; X = butzi
+% ?- owns(tom, X).
+% Ответ: X = rex
+% ?- owns(keith, X).
+% Ответ: X = star; X = rex; X = butzi
+</div>
+
+<div class="nb-cell query" name="q1">
+color(rover, red).
+</div>
+
+<div class="nb-cell program" data-background="true" data-below="true" name="p2">
+% 1. Проверка принадлежности элемента списку
+member(X, [X|_]).
+member(X, [_|T]) :- member(X, T).
+
+% 2. Конкатенация двух списков
+append([], L, L).
+append([H|T], L, [H|R]) :- append(T, L, R).
+
+% 3. Поиск последнего элемента списка
+last([X], X).
+last([_|T], X) :- last(T, X).
+
+% 4. Удаление всех вхождений элемента
+remove_all(_, [], []).
+remove_all(X, [X|T], L) :- remove_all(X, T, L), !.
+remove_all(X, [H|T], [H|L]) :- remove_all(X, T, L).
+
+% 5. Быстрая сортировка
+quick_sort([], []).
+quick_sort([X|T], Sorted) :-
+    partition(T, X, Left, Right),
+    quick_sort(Left, SortedL),
+    quick_sort(Right, SortedR),
+    append(SortedL, [X|SortedR], Sorted).
+
+partition([], _, [], []).
+partition([H|T], X, [H|L], R) :- H =&lt; X, partition(T, X, L, R).
+partition([H|T], X, L, [H|R]) :- H &gt; X, partition(T, X, L, R).
+</div>
+
+<div class="nb-cell query" name="q2">
+% 1. Базовые запросы для проверки работы предикатов
+% Проверить принадлежность элемента
+member(3, [1,2,3,4,5]).
+</div>
+
+<div class="nb-cell query" name="q3">
+% Конкатенация списков  
+append([a,b,c], [d,e], R).    
+</div>
+
+<div class="nb-cell query" name="q4">
+% Поиск последнего элемента
+last([winter, spring, summer, autumn], X).
+</div>
+
+<div class="nb-cell query" name="q5">
+% Удаление всех вхождений 
+remove_all(2, [1,2,3,2,4,2,5], Result).
+</div>
+
+<div class="nb-cell query" name="q6">
+% Сортировка списка
+quick_sort([9,3,7,1,5,8,2], Sorted).
+</div>
+
+<div class="nb-cell html" name="htm1">
+
+</div>
+
+</div>
